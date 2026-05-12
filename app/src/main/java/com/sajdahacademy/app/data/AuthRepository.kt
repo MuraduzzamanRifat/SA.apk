@@ -25,9 +25,13 @@ class AuthRepository(
         data class SignedIn(val userId: String, val email: String) : AuthState
     }
 
+    /* Only matches Authenticated (certain to exist) + else. Everything
+       else — the initial loading state, NotAuthenticated, refresh
+       failures — maps to SignedOut. Trades a brief login-screen flash
+       on cold start (before the persisted session restores) for being
+       immune to SessionStatus variant renames across SDK versions. */
     val state: Flow<AuthState> = supabase.auth.sessionStatus.map { status ->
         when (status) {
-            is SessionStatus.Initializing -> AuthState.Loading
             is SessionStatus.Authenticated -> {
                 val u = status.session.user
                 if (u != null) AuthState.SignedIn(u.id, u.email ?: "") else AuthState.SignedOut
