@@ -14,10 +14,15 @@ import kotlinx.coroutines.launch
    The auth state itself comes from the Supabase Auth plugin's
    sessionStatus (persisted across launches), so this ViewModel is
    mostly about the *form*: in-progress flag, error text, reset-sent
-   confirmation. */
-class AuthViewModel(
-    private val auth: AuthRepository = AuthRepository(),
-) : ViewModel() {
+   confirmation.
+
+   `auth` is a property initializer, not a constructor parameter, so
+   the class has a true no-arg constructor — androidx's default
+   ViewModel factory (used by `viewModel()`) needs that; Kotlin won't
+   synthesize one just because a ctor param has a default. */
+class AuthViewModel : ViewModel() {
+
+    private val auth = AuthRepository()
 
     val authState: StateFlow<AuthRepository.AuthState> = auth.state.stateIn(
         scope = viewModelScope,

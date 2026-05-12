@@ -63,10 +63,9 @@ data class DashboardData(
     val recentAnnouncements: List<Announcement>,
 )
 
-class DashboardViewModel(
-    private val repo: StudentRepository = StudentRepository(),
-) : LoadableViewModel<DashboardData>() {
-    override suspend fun load(): Result<DashboardData> = runCatching {
+class DashboardViewModel : LoadableViewModel<DashboardData>(loader = {
+    runCatching {
+        val repo = StudentRepository()
         val profile = repo.profile().getOrThrow()
         DashboardData(
             profile = profile,
@@ -76,7 +75,7 @@ class DashboardViewModel(
             recentAnnouncements = repo.announcements(profile.batchId).getOrElse { emptyList() }.take(3),
         )
     }
-}
+})
 
 /* Home screen — a glanceable summary: greeting, attendance bar, next
    1-3 classes, latest 1-3 announcements. Section headers are tappable
@@ -153,11 +152,11 @@ private fun GreetingCard(profile: Profile, batch: Batch?) {
 @Composable
 private fun AttendanceMiniCard(s: AttendanceSummary, onOpen: () -> Unit) {
     Card(
-        Modifier.fillMaxWidth(),
+        onClick = onOpen,
+        modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-        onClick = onOpen,
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {

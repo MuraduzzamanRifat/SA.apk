@@ -1,8 +1,7 @@
 package com.sajdahacademy.app.data
 
-import io.github.jan.supabase.postgrest.from
+import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.postgrest
-import io.github.jan.supabase.postgrest.query.Columns
 import io.github.jan.supabase.postgrest.query.Order
 
 /* All the read paths the student app needs. Every query is RLS-scoped

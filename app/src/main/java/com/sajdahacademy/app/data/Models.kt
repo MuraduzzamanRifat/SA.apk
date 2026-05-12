@@ -102,7 +102,9 @@ data class Grade(
     @SerialName("batch_id") val batchId: String? = null,
     @SerialName("quiz_scores") val quizScores: List<Int> = emptyList(),
     val midterm: Int? = null,
-    val `final`: Int? = null,
+    // Column is `final`; the property is `finalScore` to avoid a
+    // backtick-escaped Kotlin keyword in serialization-generated code.
+    @SerialName("final") val finalScore: Int? = null,
     val composite: Double? = null,
     val letter: String? = null,
 )

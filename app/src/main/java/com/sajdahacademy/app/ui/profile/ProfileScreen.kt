@@ -39,14 +39,13 @@ import com.sajdahacademy.app.ui.common.formatIsoDate
 
 data class ProfileData(val profile: Profile, val batch: Batch?)
 
-class ProfileViewModel(
-    private val repo: StudentRepository = StudentRepository(),
-) : LoadableViewModel<ProfileData>() {
-    override suspend fun load(): Result<ProfileData> = runCatching {
+class ProfileViewModel : LoadableViewModel<ProfileData>(loader = {
+    runCatching {
+        val repo = StudentRepository()
         val p = repo.profile().getOrThrow()
         ProfileData(p, repo.batch(p.batchId).getOrNull())
     }
-}
+})
 
 @Composable
 fun ProfileScreen(

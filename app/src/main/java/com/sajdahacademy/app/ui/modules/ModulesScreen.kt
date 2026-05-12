@@ -36,11 +36,9 @@ import com.sajdahacademy.app.ui.theme.BrandBlue500
 import com.sajdahacademy.app.ui.theme.BrandGreen
 import com.sajdahacademy.app.ui.theme.BrandRed
 
-class ModulesViewModel(
-    private val repo: StudentRepository = StudentRepository(),
-) : LoadableViewModel<List<Course>>() {
-    override suspend fun load() = repo.modules()
-}
+class ModulesViewModel : LoadableViewModel<List<Course>>(
+    loader = { StudentRepository().modules() },
+)
 
 /* The 6-month curriculum, grouped by the three phases. Read-only — the
    web site has full module detail pages; here we show title, duration,

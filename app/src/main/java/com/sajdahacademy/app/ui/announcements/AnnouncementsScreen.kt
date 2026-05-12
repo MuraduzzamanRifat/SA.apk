@@ -26,15 +26,14 @@ import com.sajdahacademy.app.ui.common.RefreshableScreen
 import com.sajdahacademy.app.ui.common.formatIsoDateTime
 import com.sajdahacademy.app.ui.components.EmptyState
 
-class AnnouncementsViewModel(
-    private val repo: StudentRepository = StudentRepository(),
-) : LoadableViewModel<List<Announcement>>() {
-    override suspend fun load(): Result<List<Announcement>> = runCatching {
+class AnnouncementsViewModel : LoadableViewModel<List<Announcement>>(loader = {
+    runCatching {
+        val repo = StudentRepository()
         // Need the student's batch first so batch-targeted announcements show.
         val profile = repo.profile().getOrThrow()
         repo.announcements(profile.batchId).getOrThrow()
     }
-}
+})
 
 /* Reverse-chron feed of published announcements targeted at 'all',
    'public', or the student's batch. Body is plain text in the schema. */

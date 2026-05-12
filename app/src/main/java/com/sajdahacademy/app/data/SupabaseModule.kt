@@ -31,12 +31,12 @@ object SupabaseModule {
             supabaseUrl = BuildConfig.SUPABASE_URL,
             supabaseKey = BuildConfig.SUPABASE_ANON_KEY,
         ) {
-            install(Auth) {
-                // Match the web app's auth-callback scheme so password-reset
-                // and magic links can deep-link back into the native app.
-                scheme = "sajdah"
-                host = "auth"
-            }
+            // Auth plugin with defaults — session persists to encrypted
+            // SharedPreferences on Android and auto-refreshes. Deep-link
+            // handling for password-reset/magic-links is left to the
+            // manifest intent filter (scheme "sajdah", host "auth") for
+            // now; wiring the SDK's deep-link consumer is a v1.x item.
+            install(Auth)
             install(Postgrest)
             install(Realtime)
             install(Storage)

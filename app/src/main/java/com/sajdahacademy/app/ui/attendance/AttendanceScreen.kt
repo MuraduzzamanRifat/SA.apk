@@ -44,11 +44,9 @@ import com.sajdahacademy.app.ui.theme.StatePresent
 
 data class AttendanceData(val summary: AttendanceSummary, val rows: List<AttendanceRow>)
 
-class AttendanceViewModel(
-    private val repo: StudentRepository = StudentRepository(),
-) : LoadableViewModel<AttendanceData>() {
-    override suspend fun load(): Result<AttendanceData> = runCatching {
-        val rows = repo.attendance().getOrThrow()
+class AttendanceViewModel : LoadableViewModel<AttendanceData>(loader = {
+    runCatching {
+        val rows = StudentRepository().attendance().getOrThrow()
         AttendanceData(
             summary = AttendanceSummary(
                 total = rows.size,
@@ -60,7 +58,7 @@ class AttendanceViewModel(
             rows = rows,
         )
     }
-}
+})
 
 @Composable
 fun AttendanceScreen(
