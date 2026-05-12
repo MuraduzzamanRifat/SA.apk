@@ -1,0 +1,64 @@
+name: Build debug APK
+
+# Builds an installable debug APK in the cloud — no local Android toolchain
+# needed. Triggered on every push to main, and on-demand from the Actions
+# tab ("Run workflow"). The APK lands as a downloadable artifact on the run.
+#
+# Setup (one time):
+#   GitHub repo → Settings → Secrets and variables → Actions → New secret
+#     SUPABASE_URL       = https://YOUR-PROJECT-REF.supabase.co
+#     SUPABASE_ANON_KEY  = your anon/public key (the one RLS gates — public by design)
+#   (Find both in Supabase dashboard → Project Settings → API.)
+#
+# Then: push, or hit "Run workflow" → wait ~3-5 min → download
+# "sajdah-debug-apk" from the run → `adb install app-debug.apk` (or just
+# open the file on the phone with "install from unknown sources" allowed).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Write local.properties
+        run: |
+          {
+            echo "supabase.url=${{ secrets.SUPABASE_URL }}"
+            echo "supabase.anonKey=${{ secrets.SUPABASE_ANON_KEY }}"
+          } > local.properties
+        # sdk.dir isn't needed — setup-android exports ANDROID_HOME, which
+        # the Gradle Android plugin reads when sdk.dir is absent.
+
+      - name: Generate Gradle wrapper
+        # The repo ships gradle-wrapper.properties but not the .jar binary.
+        # `gradle wrapper` (the Gradle preinstalled on the runner) writes it
+        # using the version pinned in gradle-wrapper.properties (8.11.1).
+        run: gradle wrapper
+
+      - name: Build debug APK
+        run: ./gradlew --no-daemon :app:assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: sajdah-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

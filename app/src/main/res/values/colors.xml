@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mirrors ui/theme/Color.kt — used by XML themes / launcher icon background. -->
+    <color name="brand_blue">#FF4E72C0</color>
+    <color name="brand_blue_dark">#FF131D38</color>
+    <color name="brand_green">#FF36A85A</color>
+    <color name="brand_red">#FFE7493B</color>
+    <color name="slate_50">#FFF8FAFC</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

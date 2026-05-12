@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Adaptive-icon background layer. White keeps the coloured mark
+         crisp on any launcher; switch to @color/brand_blue if a blue
+         background is preferred (then make the foreground mono-white). -->
+    <color name="ic_launcher_background">#FFFFFFFF</color>
+</resources>

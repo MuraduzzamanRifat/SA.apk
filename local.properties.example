@@ -1,0 +1,15 @@
+# Copy this file to `local.properties` (which is gitignored) and fill in
+# the values. `local.properties` is the standard Android file that also
+# holds `sdk.dir` (Android Studio writes that automatically).
+
+# Android SDK location — Android Studio sets this for you on first open.
+# sdk.dir=C\:\\Users\\<you>\\AppData\\Local\\Android\\Sdk
+
+# --- Supabase (SAME project as the web app sijdahacademy.com) ---
+# Find these in the Supabase dashboard:
+#   Project Settings → API → Project URL          → supabase.url
+#   Project Settings → API → Project API keys → anon/public → supabase.anonKey
+# The anon key is public-by-design (Row Level Security enforces all
+# access); we keep it out of git only so a key rotation is config-only.
+supabase.url=https://YOUR-PROJECT-REF.supabase.co
+supabase.anonKey=YOUR-ANON-PUBLIC-KEY

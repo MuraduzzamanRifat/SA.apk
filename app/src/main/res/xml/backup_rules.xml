@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Auto Backup rules (API ≤ 30). We exclude the Supabase Auth plugin's
+  session store from cloud backup — auth tokens shouldn't ride along to
+  a restored device; the user signs in fresh. Everything else (nothing
+  sensitive currently) backs up by default.
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="supabase_auth_settings.xml" />
+</full-backup-content>

@@ -1,0 +1,26 @@
+<!--
+  Splash icon — the four-square mark on the brand-blue splash background.
+  Drawn white-on-blue so it reads against windowSplashScreenBackground
+  (@color/brand_blue). When the official artwork is supplied, replace
+  this with a white/mono version of the real mark.
+
+  The system splash crops this to a circle on API 31+, so the mark is
+  centred in a 240×240 viewport with generous padding.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <group android:translateX="60" android:translateY="80">
+        <!-- left square -->
+        <path android:fillColor="#FFFFFF" android:pathData="M0,40 h40 v40 h-40 z" />
+        <!-- centre square (placeholder — real mark has calligraphy) -->
+        <path android:fillColor="#FFFFFF" android:fillAlpha="0.55" android:pathData="M40,40 h40 v40 h-40 z" />
+        <!-- right square -->
+        <path android:fillColor="#FFFFFF" android:pathData="M80,40 h40 v40 h-40 z" />
+        <!-- top square -->
+        <path android:fillColor="#FFFFFF" android:pathData="M40,0 h40 v40 h-40 z" />
+    </group>
+</vector>

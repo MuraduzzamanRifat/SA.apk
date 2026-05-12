@@ -1,0 +1,24 @@
+<!--
+  Adaptive-icon foreground — the four-square mark, sized into the 108dp
+  adaptive canvas with the standard 18dp safe-zone padding (so ~72dp of
+  usable area, mark drawn at ~96 viewport units on a 108 canvas, centred).
+
+  Colours match the brand: green / white-placeholder / red / blue. The
+  centre square is white; on the @color/brand_blue background layer it
+  reads as a distinct tile. >>> Replace with the official artwork's
+  foreground when available. <<<
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Mark is 3:2 (60×40 units). Centre it: x from 24→84, y from 34→74. -->
+    <group android:translateX="24" android:translateY="34">
+        <path android:fillColor="#36A85A" android:pathData="M0,20 h20 v20 h-20 z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M20,20 h20 v20 h-20 z" />
+        <path android:fillColor="#E7493B" android:pathData="M40,20 h20 v20 h-20 z" />
+        <path android:fillColor="#4E72C0" android:pathData="M20,0 h20 v20 h-20 z" />
+    </group>
+</vector>

@@ -1,0 +1,49 @@
+<!--
+  Sijdah Academy logo mark — the four-square "plus" arrangement:
+
+        [ blue ]
+  [green][center][ red ]
+
+  The center square holds the سجدة calligraphy in the official artwork.
+  This vector reproduces the GEOMETRY exactly (so layout/spacing are
+  correct everywhere it's used) but the center is a plain placeholder.
+
+  >>> REPLACE THIS FILE with the official logo asset <<<
+  Drop the real artwork in as `drawable/logo_mark.xml` (SVG → vector via
+  Android Studio "Vector Asset") or `drawable-nodpi/logo_mark.png`
+  (transparent, ≥512px) and update LogoMark.kt to reference it.
+
+  Viewport is 120×80 (3:2 — the mark's natural ratio). Colours match
+  ui/theme/Color.kt: BrandGreen / BrandRed / BrandBlue500.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="40dp"
+    android:viewportWidth="120"
+    android:viewportHeight="80">
+
+    <!-- Green square (left of centre) -->
+    <path
+        android:fillColor="#36A85A"
+        android:pathData="M0,40 h40 v40 h-40 z" />
+
+    <!-- Centre square — placeholder; real artwork has the calligraphy here -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,40 h40 v40 h-40 z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E2E8F0"
+        android:strokeWidth="1.5"
+        android:pathData="M40.75,40.75 h38.5 v38.5 h-38.5 z" />
+
+    <!-- Red square (right of centre) -->
+    <path
+        android:fillColor="#E7493B"
+        android:pathData="M80,40 h40 v40 h-40 z" />
+
+    <!-- Blue square (above centre) -->
+    <path
+        android:fillColor="#4E72C0"
+        android:pathData="M40,0 h40 v40 h-40 z" />
+</vector>

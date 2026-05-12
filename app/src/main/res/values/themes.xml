@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Base app theme: a bare Material3 NoActionBar shell. The actual
+         colours come from Compose (ui/theme/Theme.kt) — this only needs
+         to exist for the manifest and to set the window background so
+         there's no white flash before the first frame. -->
+    <style name="Theme.SajdahAcademy" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/slate_50</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+    </style>
+
+    <!-- Splash screen (androidx.core:core-splashscreen). Brand blue
+         background with the logo mark centred; hands off to the Compose
+         UI once the Supabase session is resolved. -->
+    <style name="Theme.SajdahAcademy.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/brand_blue</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.SajdahAcademy</item>
+    </style>
+</resources>

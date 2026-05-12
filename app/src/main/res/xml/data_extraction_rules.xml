@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Data-extraction rules (API 31+). Same intent as backup_rules.xml:
+  keep the persisted Supabase session out of both cloud backup and
+  device-to-device transfer.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="supabase_auth_settings.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="supabase_auth_settings.xml" />
+    </device-transfer>
+</data-extraction-rules>
